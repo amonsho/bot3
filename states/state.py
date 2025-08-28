@@ -9,3 +9,9 @@ class AddProductState(StatesGroup):
 
 class SearchProductState(StatesGroup):
     waiting_for_code = State()
+
+class UpdateProduct(StatesGroup):
+    waiting_for_title = State()
+    waiting_for_description = State()
+    waiting_for_price = State()
+    waiting_for_photo = State()

@@ -45,6 +45,13 @@ class DatabaseConfig:
             code VARCHAR(100),
             photo_url VARCHAR(200)                      
             );
+                            
+        CREATE TABLE IF NOT EXISTS cart(
+            id SERIAL PRIMARY KEY,
+            user_id INT REFERENCES users(id) ON DELETE CASCADE,
+            product_id INT REFERENCES products(id) ON DELETE CASCADE,
+            quantity INT
+            );
     """)
         except Exception as e:
             print('Error from create tables',e)

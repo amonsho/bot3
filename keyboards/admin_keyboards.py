@@ -5,10 +5,9 @@ button_2 = KeyboardButton(text='👥 Посмотреть пользовател
 button_3 = KeyboardButton(text='📦 Посмотреть заказы')
 button_4 = KeyboardButton(text='🛍 Посмотреть продукты')
 
-button_5 = InlineKeyboardButton(text='📝 Обновить',callback_data='update')
-button_6 = InlineKeyboardButton(text='❌ Удалить',callback_data='delete')
 
-admin_keyboard = ReplyKeyboardMarkup(keyboard=[[button_1,button_2], [button_3,button_4]])
 
-admin_inline_kb = InlineKeyboardMarkup(inline_keyboard=[[button_5,button_6]])
+admin_keyboard = ReplyKeyboardMarkup(keyboard=[[button_1,button_2], [button_3,button_4]],resize_keyboard=True)
+
+
 

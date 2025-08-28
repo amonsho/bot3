@@ -7,13 +7,15 @@ class Product:
     async def add_product(self, title, description, price, code, photo_url,):
         try:
             async with self.db.pool.acquire() as conn:
-                await conn.execute("""
+                product_id=await conn.fetchval("""
         INSERT INTO products(title, description, price, code, photo_url)
         VALUES($1, $2, $3, $4, $5)
+        RETURNING id
     """,title, description, price, code, photo_url)
+                return product_id
         
         except Exception as e:
-            print('Error from save products')
+            print('Error from save products',e)
 
     async def get_products(self):
         try:
